@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FaceOnLive Verifies Identity: A Step-by-Step Walkthrough</title>
+<meta name="description" content="Notes on how FaceOnLive turns a selfie and an ID document into a KYC decision: capture, liveness, face match, screening and manual review.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="jm4teo26">
+<link rel="canonical" href="https://jm4teo26.github.io/how-it-works/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="How FaceOnLive Verifies Identity: A Step-by-Step Walkthrough">
+<meta property="og:description" content="Notes on how FaceOnLive turns a selfie and an ID document into a KYC decision: capture, liveness, face match, screening and manual review.">
+<meta property="og:url" content="https://jm4teo26.github.io/how-it-works/">
+<meta property="og:image" content="/assets/og-guide.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jm4teo26.github.io/#site", "name": "FaceOnLive notes", "url": "https://jm4teo26.github.io/how-it-works/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "/how-it-works/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which documents can be verified?", "acceptedAnswer": {"@type": "Answer", "text": "Passports, national ID cards, driver licences and residence permits. Very old documents may need manual review."}}, {"@type": "Question", "name": "Can it tell identical twins apart?", "acceptedAnswer": {"@type": "Answer", "text": "Not reliably. Twins are a known weak spot for face matching, so cases where that risk matters should go to a reviewer."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>From Selfie to Decision: How FaceOnLive Checks Who Someone Is</h1>
+<p class="lead">FaceOnLive takes a selfie and a photo of an ID document, checks both, and returns a result your onboarding team can act on. These notes follow one verification from start to finish, including the places where a person still needs to look.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=jm4teo26">Try the verification flow</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Supports passports, national IDs, driver licences and residence permits</li><li>Liveness check rejects a photo of a photo and a screen replay</li><li>AML, PEP and sanctions screening can run as part of the same onboarding flow</li></ul>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">What the document step is really doing</a></li><li><a href="#s1">Where it struggles</a></li><li><a href="#s2">Why manual review stays in the loop</a></li><li><a href="#s3">Comparing it with other providers</a></li></ol></nav><h2 id="s0">What the document step is really doing</h2><p>The document photo serves two purposes. It supplies the personal details, and it is the source of the portrait used later for the face match.</p><p>That is why a poor capture hurts the whole flow. If the portrait is blurred or half cropped, everything after it has less to work with.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Where it struggles</h2><p>Very old documents, glare, cropped photos and poor lighting are the weak spots. Identical twins are another, because two different people can look close enough to confuse a face comparison.</p><p>None of this is unusual for the category, but it is worth planning around rather than assuming it will not happen.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Why manual review stays in the loop</h2><p>Automated checks handle the clear cases. The awkward ones, such as a worn permit or a borderline match, are better settled by a person looking at the evidence.</p><p>In practice I would route flagged sessions to a small review queue and keep the decline reasons visible, so users can retry with a better photo.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Comparing it with other providers</h2><p>Onfido, Jumio, Sumsub, Veriff, Persona, Au10tix and ID.me all cover document and selfie verification in some form. The useful differences are in the details: which documents and countries you need, whether screening is bundled, and how the review tooling works.</p><p>Test each one with your own awkward cases, such as old IDs and bad lighting, rather than relying on a feature list.</p></div></section><section class="block"><div class="wrap"><h2>Step by step</h2><ol class="steps"><li><h3>The user opens the verification flow</h3><p>Your app starts the session through the API or the web or mobile SDK. The user sees the prompts inside your own product.</p></li><li><h3>Capturing the ID document</h3><p>The user picks a document type and photographs it. This is where glare, cropping and dim rooms cause most of the trouble, so a clear retake prompt matters.</p></li><li><h3>Taking a selfie with liveness check</h3><p>The user takes a live selfie. The liveness step is there to catch a printed photo or a video played on another screen.</p></li><li><h3>Matching the face to the portrait</h3><p>FaceOnLive compares the selfie with the portrait printed on the document. A weak or doubtful match can be sent to a reviewer instead of being rejected outright.</p></li><li><h3>Screening and the final decision</h3><p>If screening is switched on, the person is checked against AML, PEP and sanctions lists. Your system then receives a result: approved, declined, or flagged for manual review.</p></li></ol></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Which documents can be verified?</summary><p>Passports, national ID cards, driver licences and residence permits. Very old documents may need manual review.</p></details><details><summary>Can it tell identical twins apart?</summary><p>Not reliably. Twins are a known weak spot for face matching, so cases where that risk matters should go to a reviewer.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by jm4teo26. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jm4teo26.github.io/sitemap.xml
